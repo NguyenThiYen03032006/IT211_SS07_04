@@ -1,0 +1,8 @@
+1. Bảng phân tích và so sánh
+Tiêu chí	                                       @RestControllerAdvice                                                                                                                    	@AfterThrowing
+Phạm vi hoạt động	                            Hoạt động ở tầng Web / Controller. Đánh chặn các ngoại lệ được ném ra từ Controller trước khi phản hồi về Client.	                    Hoạt động ở mọi tầng (Web, Service, Repository) dựa trên cấu hình Pointcut của Aspect.
+Khả năng can thiệp đổi cấu trúc JSON trả về 	Xuất sắc. Cho phép tùy biến hoàn toàn HTTP Status Code, Headers, và cấu trúc Body (JSON) của Response trả về cho Client.	            Không thể. Chỉ chạy sau khi phương thức xảy ra lỗi, không thể trực tiếp can thiệp hoặc thay đổi luồng HTTP Response.
+Khả năng ghi Log ngầm	                        Trung bình. Chỉ ghi log được cho những ngoại lệ đã nổi lên tới tầng Web. Khó lấy được chi tiết tham số của các phương thức tầng dưới.	Xuất sắc. Phù hợp để làm Audit log ngầm vì có thể bắt trọn chi tiết tên phương thức, tham số truyền vào và StackTrace ở tầng Service mà không ảnh hưởng tới logic nghiệp vụ.
+2. Lựa chọn công cụ cho bài toán
+Công cụ dùng để làm HTTP Response: @RestControllerAdvice (để gom lỗi và định dạng JSON chuẩn {"status": 404, "message": "Không tìm thấy"}).
+Công cụ dùng để làm Audit log: @AfterThrowing (để bí mật ghi lại chi tiết lỗi và StackTrace ra file log ở tầng Service mà không làm lộ mã nguồn ra phía Client).
